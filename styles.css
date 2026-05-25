@@ -1,0 +1,369 @@
+/* ============================================
+   Speaking Prompts — Dawn Purple 晨曦紫
+   气质：柔和 · 克制 · 安静 · 高级
+   禁止：纯黑 #000 · 霓虹色 · 锐利直角 · 厚重阴影
+   ============================================ */
+
+/* ==================================================
+   CSS 设计令牌
+   ========================================== */
+.speaking-prompts-card {
+  --dp-primary:        #7B61FF;
+  --dp-primary-hover:  #6A52F5;
+  --dp-primary-light:  #F3EEFF;
+  --dp-primary-mid:    #E8E0FF;
+  --dp-primary-border: #E4D9FF;
+
+  --dp-color-keyword:  #5B9BD5;
+  --dp-color-answer:   #52C41A;
+  --dp-color-followup: #FAAD14;
+  --dp-color-reply:    #7B61FF;
+
+  --dp-bg-page:        #FAF8F5;
+  --dp-bg-card:        #F9F7FF;
+  --dp-bg-hero:        #F3EEFF;
+  --dp-border-card:    #EDE8F5;
+
+  --dp-shadow-card:    0 2px 12px rgba(123, 97, 255, 0.08),
+                       0 1px 4px  rgba(0, 0, 0, 0.04);
+  --dp-shadow-hover:   0 4px 20px rgba(123, 97, 255, 0.14),
+                       0 2px 6px  rgba(0, 0, 0, 0.06);
+
+  --dp-text-heading:   #2D2640;
+  --dp-text-section:   #544E68;
+  --dp-text-body:      #5C5470;
+  --dp-text-muted:     #B0A8C0;
+  --dp-gold:           #F0B429;
+
+  --dp-radius-sm:   12px;
+  --dp-radius-btn:  14px;
+  --dp-radius-input:16px;
+  --dp-radius-card: 20px;
+  --dp-radius-lg:   28px;
+
+  --dp-ease: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- 隐藏 frontmatter ---- */
+.speaking-prompts-card .frontmatter,
+.speaking-prompts-card .frontmatter-container {
+  display: none;
+}
+
+/* ============================================
+   H1 — 题目 Hero 卡片
+   ============================================ */
+.speaking-prompts-card h1 {
+  max-width: 740px;
+  margin: 0 auto 36px auto;
+  padding: 28px 32px 24px 32px;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--dp-text-heading);
+  text-align: center;
+  background: var(--dp-bg-hero);
+  border: 1px solid var(--dp-primary-border);
+  border-left: 4px solid var(--dp-primary);
+  border-radius: var(--dp-radius-lg);
+  box-shadow: var(--dp-shadow-card);
+  position: relative;
+  transition: transform var(--dp-ease), box-shadow var(--dp-ease), border-color var(--dp-ease);
+}
+
+.speaking-prompts-card h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--dp-gold), #F5D06E, var(--dp-gold));
+  transform: translateX(-50%);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.speaking-prompts-card h1:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--dp-shadow-hover);
+  border-color: var(--dp-primary-mid);
+}
+
+.speaking-prompts-card h1:hover::after {
+  width: 70%;
+}
+
+/* ============================================
+   H2 — 分区标题（图标容器 + 文字）
+   ============================================ */
+.speaking-prompts-card h2 {
+  max-width: 740px;
+  margin: 30px auto 10px auto;
+  padding: 0;
+  font-size: 1.08em;
+  font-weight: 600;
+  color: var(--dp-text-section);
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color var(--dp-ease), transform var(--dp-ease);
+}
+
+.speaking-prompts-card h2::before {
+  content: "";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--dp-radius-sm);
+  background: var(--dp-primary-light);
+  flex-shrink: 0;
+  font-size: 0.85em;
+  transition: background var(--dp-ease), transform var(--dp-ease);
+}
+
+.speaking-prompts-card h2:hover {
+  transform: translateX(2px);
+}
+
+.speaking-prompts-card h2:hover::before {
+  transform: scale(1.1);
+}
+
+/* ============================================
+   Blockquote — 独立卡片 + 顶部色彩条
+   ============================================ */
+.speaking-prompts-card blockquote {
+  position: relative;
+  max-width: 740px;
+  margin: 0 auto 16px auto;
+  padding: 18px 22px;
+  background: var(--dp-bg-card);
+  border: 1px solid var(--dp-border-card);
+  border-radius: var(--dp-radius-card);
+  box-shadow: var(--dp-shadow-card);
+  color: var(--dp-text-body);
+  font-size: 0.95em;
+  line-height: 1.85;
+  overflow: hidden;
+  transition:
+    transform var(--dp-ease),
+    box-shadow var(--dp-ease),
+    border-color var(--dp-ease);
+}
+
+/* 顶部色彩条 */
+.speaking-prompts-card blockquote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+}
+
+/* 四色分区（支持追问回答中的多条 blockquote）*/
+.speaking-prompts-card blockquote:nth-of-type(1)::before { background: var(--dp-color-keyword);  }
+.speaking-prompts-card blockquote:nth-of-type(2)::before { background: var(--dp-color-answer);   }
+.speaking-prompts-card blockquote:nth-of-type(3)::before { background: var(--dp-color-followup); }
+.speaking-prompts-card blockquote:nth-of-type(4)::before { background: var(--dp-color-reply);    }
+.speaking-prompts-card blockquote:nth-of-type(5)::before { background: var(--dp-color-followup); }
+.speaking-prompts-card blockquote:nth-of-type(6)::before { background: var(--dp-color-reply);    }
+.speaking-prompts-card blockquote:nth-of-type(7)::before { background: var(--dp-color-followup); }
+.speaking-prompts-card blockquote:nth-of-type(8)::before { background: var(--dp-color-reply);    }
+
+.speaking-prompts-card blockquote:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--dp-shadow-hover);
+  border-color: var(--dp-primary-border);
+}
+
+/* blockquote 内段落 */
+.speaking-prompts-card blockquote p {
+  margin: 0;
+  color: var(--dp-text-muted);
+  line-height: 1.85;
+}
+
+.speaking-prompts-card blockquote p:not(:empty) {
+  color: var(--dp-text-body);
+}
+
+/* ============================================
+   暗色模式
+   ============================================ */
+.theme-dark .speaking-prompts-card h1 {
+  background: rgba(123, 97, 255, 0.12);
+  border-color: rgba(123, 97, 255, 0.22);
+  border-left-color: var(--dp-primary);
+  color: #D0C8E0;
+}
+
+.theme-dark .speaking-prompts-card h2 {
+  color: #C0B8D0;
+}
+
+.theme-dark .speaking-prompts-card h2::before {
+  background: rgba(123, 97, 255, 0.22);
+}
+
+.theme-dark .speaking-prompts-card blockquote {
+  background: rgba(30, 28, 40, 0.85);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.theme-dark .speaking-prompts-card blockquote:hover {
+  border-color: rgba(123, 97, 255, 0.35);
+}
+
+.theme-dark .speaking-prompts-card blockquote p {
+  color: #6A6578;
+}
+
+.theme-dark .speaking-prompts-card blockquote p:not(:empty) {
+  color: #B8B0C8;
+}
+
+/* ============================================
+   移动端
+   ============================================ */
+@media screen and (max-width: 600px) {
+  .speaking-prompts-card h1 {
+    padding: 20px 20px 18px 20px;
+    margin: 0 6px 24px 6px;
+    font-size: 1.3em;
+    border-radius: 20px;
+  }
+  .speaking-prompts-card h2 {
+    margin: 22px 10px 8px 10px;
+    font-size: 1em;
+  }
+  .speaking-prompts-card blockquote {
+    margin: 0 6px 12px 6px;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+}
+
+/* ============================================
+   模态框
+   ============================================ */
+.speaking-prompts-modal { padding: 8px; }
+.speaking-prompts-modal h2 {
+  margin: 0 0 20px 0;
+  font-size: 1.15em;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.speaking-prompts-input-container { margin-bottom: 20px; }
+.speaking-prompts-title-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--dp-radius-input);
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.speaking-prompts-title-input:focus {
+  outline: none;
+  border-color: #7B61FF;
+  box-shadow: 0 0 0 2px rgba(123, 97, 255, 0.12);
+}
+.speaking-prompts-button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.speaking-prompts-cancel-btn {
+  padding: 8px 20px;
+  font-size: 0.9em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--dp-radius-btn);
+  background-color: var(--background-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--dp-ease);
+}
+.speaking-prompts-cancel-btn:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.speaking-prompts-submit-btn {
+  padding: 8px 20px;
+  font-size: 0.9em;
+  border: none;
+  border-radius: var(--dp-radius-btn);
+  background-color: #7B61FF;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color var(--dp-ease), transform var(--dp-ease);
+}
+.speaking-prompts-submit-btn:hover {
+  background-color: #6A52F5;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   AI 对话框
+   ============================================ */
+.speaking-prompts-ai-modal {
+  width: 660px;
+  max-width: 92vw;
+}
+.sp-ai-field { margin-bottom: 18px; }
+.sp-ai-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sp-ai-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.92em;
+  line-height: 1.7;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--dp-radius-input);
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  resize: vertical;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-height: 110px;
+}
+.sp-ai-textarea:focus {
+  outline: none;
+  border-color: #7B61FF;
+  box-shadow: 0 0 0 2px rgba(123, 97, 255, 0.12);
+}
+.sp-ai-spinner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  font-size: 0.9em;
+  color: #7B61FF;
+  font-weight: 500;
+}
+@keyframes sp-ai-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.sp-ai-spinner-icon { display: inline-flex; align-items: center; }
+.sp-ai-spinner-icon svg {
+  animation: sp-ai-rotate 1s linear infinite;
+  width: 18px;
+  height: 18px;
+}

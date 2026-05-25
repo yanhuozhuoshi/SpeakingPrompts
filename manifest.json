@@ -1,0 +1,10 @@
+{
+  "id": "speaking-prompts",
+  "name": "Speaking Prompts",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "快速创建面试口条卡，结构化准备面试回答",
+  "author": "",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
