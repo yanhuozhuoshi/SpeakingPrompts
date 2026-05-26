@@ -48,6 +48,7 @@ interface AICardResult {
   keywords: string;
   answer60s: string;
   followups: FollowupQA[];
+  extensionKnowledge: string;
 }
 
 function toBlockquote(content: string): string {
@@ -55,7 +56,11 @@ function toBlockquote(content: string): string {
 }
 
 function generateCardTemplate(title: string): string {
-  return `# 题目：${title}
+  return `---
+cssclass: speaking-prompts-card
+---
+
+# 题目：${title}
 
 ## 🔑 关键词
 
@@ -75,17 +80,26 @@ function generateCardTemplate(title: string): string {
 >
 > 追问回答内容。
 
+## 📚 拓展知识
+
+> 与该面试题相关的理论知识、行业背景、最佳实践等。
+
 `;
 }
 
 function generateAICardTemplate(title: string, result: AICardResult): string {
   const kw = result.keywords || "";
   const a60 = toBlockquote(result.answer60s || "");
+  const ext = result.extensionKnowledge || "";
   let f = "";
   for (const fq of result.followups) {
     f += `> **追问：** ${fq.question || ""}\n>\n${toBlockquote(fq.reply || "")}\n>\n`;
   }
-  return `# 题目：${title}
+  return `---
+cssclass: speaking-prompts-card
+---
+
+# 题目：${title}
 
 ## 🔑 关键词
 
@@ -97,7 +111,10 @@ ${a60}
 
 ## ❓ 容易追问
 
-${f || "> \n"}`;
+${f || "> \n"}
+## 📚 拓展知识
+
+${ext ? toBlockquote(ext) : "> \n"}`;
 }
 
 function buildAIPrompt(topic: string, knowledge: string): { system: string; user: string } {
@@ -123,7 +140,8 @@ function buildAIPrompt(topic: string, knowledge: string): { system: string; user
       "question": "面试官可能追问的问题3",
       "reply": "追问回答（150-250字），必须用 \\\\n 换行合理分段"
     }
-  ]
+  ],
+  "extensionKnowledge": "100-200字的拓展知识，介绍与该面试题相关的理论概念、行业背景或最佳实践"
 }
 
 要求：
@@ -144,10 +162,10 @@ function parseAIResponse(content: string): AICardResult | null {
     const p = JSON.parse(s);
     const fups: FollowupQA[] = [];
     if (Array.isArray(p.followups)) for (const q of p.followups) if (q.question || q.reply) fups.push({ question: String(q.question || ""), reply: String(q.reply || "") });
-    return { keywords: String(p.keywords || ""), answer60s: String(p.answer60s || ""), followups: fups };
+    return { keywords: String(p.keywords || ""), answer60s: String(p.answer60s || ""), followups: fups, extensionKnowledge: String(p.extensionKnowledge || "") };
   } catch {}
   const ex = (k: string) => { for (const r of [new RegExp(`"${k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}"\\s*:\\s*"([^"]*)"`,"s")]) { const m2 = content.match(r); if (m2) return m2[1].trim(); } return ""; };
-  return { keywords: ex("keywords"), answer60s: ex("answer60s"), followups: [] };
+  return { keywords: ex("keywords"), answer60s: ex("answer60s"), followups: [], extensionKnowledge: ex("extensionKnowledge") };
 }
 
 async function callLLM(settings: SpeakingPromptsSettings, systemPrompt: string, userMessage: string): Promise<string> {
@@ -194,6 +212,7 @@ function injectStyles(): HTMLStyleElement {
   --dp-a60: #52C41A;
   --dp-fu:  #FAAD14;
   --dp-re:  #7B61FF;
+  --dp-ext: #8B7EC8;
   --dp-bg-page:   #FAF8F5;
   --dp-bg-card:   #F9F7FF;
   --dp-bg-hero:   #F3EEFF;
