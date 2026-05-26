@@ -1,4 +1,14 @@
 /* ============================================
+   诊断 #1：如果整个 Obsidian 所有页面都出现绿色边框，说明 CSS 被加载了
+   ============================================ */
+.markdown-source-view,
+.markdown-reading-view,
+.markdown-preview-view {
+  outline: 3px solid lime !important;
+}
+
+/* ============================================
+   诊断 #2：如果这个绿色边框没出现，CSS 文件根本没被 Obsidian 读取
    Speaking Prompts — Dawn Purple 晨曦紫
    气质：柔和 · 克制 · 安静 · 高级
    禁止：纯黑 #000 · 霓虹色 · 锐利直角 · 厚重阴影
