@@ -307,42 +307,31 @@ function injectStyles(): HTMLStyleElement {
 }
 
 /* === modal === */
-.speaking-prompts-modal{padding:20px 24px 16px}
-.speaking-prompts-modal h2{margin:0 0 20px;font-size:1.18em;text-align:center;font-weight:600;color:var(--dp-t-head);letter-spacing:.01em}
-.speaking-prompts-modal h2::after{content:"";display:block;width:32px;height:3px;margin:10px auto 0;border-radius:3px;background:linear-gradient(90deg,#B8A0E8,var(--dp-primary),#B8A0E8)}
-.speaking-prompts-input-container{margin-bottom:10px}
-
-/* 输入框 */
-.speaking-prompts-title-input{width:100%;padding:11px 16px;font-size:.95em;border:1px solid rgba(140,120,180,.16);border-radius:var(--dp-r-btn);background:var(--background-primary);color:var(--text-normal);box-sizing:border-box;transition:border-color .25s,box-shadow .25s}
-.speaking-prompts-title-input:hover{border-color:rgba(140,120,180,.28)}
-.speaking-prompts-title-input:focus{outline:none;border-color:var(--dp-primary);box-shadow:0 0 0 3px rgba(123,97,255,.1)}
-.speaking-prompts-title-input::placeholder{color:var(--dp-t-muted)}
-
-/* 按钮行 */
-.speaking-prompts-button-container{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
-.speaking-prompts-cancel-btn{padding:9px 24px;font-size:.92em;border:1px solid rgba(140,120,180,.14);border-radius:var(--dp-r-btn);background:transparent;color:var(--text-muted);cursor:pointer;transition:all var(--dp-ease)}
-.speaking-prompts-cancel-btn:hover{background:rgba(123,97,255,.06);color:var(--dp-t-sec);border-color:rgba(123,97,255,.25)}
-.speaking-prompts-submit-btn{padding:9px 24px;font-size:.92em;border:none;border-radius:var(--dp-r-btn);background:var(--dp-primary);color:#fff;cursor:pointer;font-weight:500;transition:all var(--dp-ease)}
-.speaking-prompts-submit-btn:hover{background:var(--dp-primary-hover);transform:translateY(-1px);box-shadow:0 4px 14px rgba(123,97,255,.25)}
+.speaking-prompts-modal{padding:8px}
+.speaking-prompts-modal h2{margin:0 0 20px;font-size:1.15em;text-align:center;font-weight:600;color:var(--text-normal)}
+.speaking-prompts-input-container{margin-bottom:20px}
+.speaking-prompts-title-input{width:100%;padding:10px 14px;font-size:.95em;border:1px solid var(--background-modifier-border);border-radius:var(--dp-r-inp);background:var(--background-primary);color:var(--text-normal);box-sizing:border-box;transition:border-color .2s,box-shadow .2s}
+.speaking-prompts-title-input:focus{outline:none;border-color:var(--dp-primary);box-shadow:0 0 0 2px rgba(123,97,255,.12)}
+.speaking-prompts-button-container{display:flex;justify-content:flex-end;gap:10px}
+.speaking-prompts-cancel-btn{padding:8px 20px;font-size:.9em;border:1px solid var(--background-modifier-border);border-radius:var(--dp-r-btn);background:var(--background-secondary);color:var(--text-muted);cursor:pointer;transition:all var(--dp-ease)}
+.speaking-prompts-cancel-btn:hover{background:var(--background-modifier-hover);color:var(--text-normal)}
+.speaking-prompts-submit-btn{padding:8px 20px;font-size:.9em;border:none;border-radius:var(--dp-r-btn);background:var(--dp-primary);color:#fff;cursor:pointer;font-weight:500;transition:background var(--dp-ease),transform var(--dp-ease)}
+.speaking-prompts-submit-btn:hover{background:var(--dp-primary-hover);transform:translateY(-1px)}
 
 /* === AI 弹窗 === */
 .sp-ai-field{margin-bottom:18px}
-.sp-ai-field label{display:block;margin-bottom:7px;font-size:.88em;font-weight:600;color:var(--dp-t-sec)}
-.sp-ai-textarea{width:100%;padding:11px 16px;font-size:.92em;line-height:1.75;border:1px solid rgba(140,120,180,.16);border-radius:var(--dp-r-btn);background:var(--background-primary);color:var(--text-normal);resize:vertical;box-sizing:border-box;font-family:inherit;transition:border-color .25s,box-shadow .25s;min-height:110px}
-.sp-ai-textarea:hover{border-color:rgba(140,120,180,.28)}
-.sp-ai-textarea:focus{outline:none;border-color:var(--dp-primary);box-shadow:0 0 0 3px rgba(123,97,255,.1)}
-.sp-ai-textarea::placeholder{color:var(--dp-t-muted)}
+.sp-ai-field label{display:block;margin-bottom:6px;font-size:.88em;font-weight:600;color:var(--text-muted)}
+.sp-ai-textarea{width:100%;padding:10px 14px;font-size:.92em;line-height:1.7;border:1px solid var(--background-modifier-border);border-radius:var(--dp-r-inp);background:var(--background-primary);color:var(--text-normal);resize:vertical;box-sizing:border-box;font-family:inherit;transition:border-color .2s,box-shadow .2s;min-height:110px}
+.sp-ai-textarea:focus{outline:none;border-color:var(--dp-primary);box-shadow:0 0 0 2px rgba(123,97,255,.12)}
 
 /* 文件夹选择器 */
 .sp-folder-row{display:flex;gap:10px;align-items:center}
-.sp-folder-row select{flex:1;padding:9px 12px;font-size:.92em;border:1px solid rgba(140,120,180,.16);border-radius:var(--dp-r-btn);background:var(--background-primary);color:var(--text-normal);min-width:0;transition:border-color .25s}
-.sp-folder-row select:hover{border-color:rgba(140,120,180,.28)}
-.sp-folder-row input{flex:1;padding:9px 12px;font-size:.92em;border:1px solid rgba(140,120,180,.16);border-radius:var(--dp-r-btn);background:var(--background-primary);color:var(--text-normal);min-width:0;transition:border-color .25s}
-.sp-folder-row input:hover{border-color:rgba(140,120,180,.28)}
+.sp-folder-row select{flex:1;padding:3px 5px;font-size:.92em;border:1px solid var(--background-modifier-border);border-radius:var(--dp-r-btn);background:var(--background-primary);color:var(--text-normal);min-width:0}
+.sp-folder-row input{flex:1;padding:3px 5px;font-size:.92em;border:1px solid var(--background-modifier-border);border-radius:var(--dp-r-btn);background:var(--background-primary);color:var(--text-normal);min-width:0}
 .sp-folder-hint{margin-top:6px;font-size:.8em;color:var(--dp-primary);font-weight:500}
 .sp-folder-note{margin-top:6px;font-size:.8em;color:var(--text-muted)}
 
-.sp-ai-spinner{display:flex;align-items:center;gap:8px;padding:9px 24px;font-size:.92em;color:var(--dp-primary);font-weight:500}
+.sp-ai-spinner{display:flex;align-items:center;gap:8px;padding:8px 20px;font-size:.9em;color:var(--dp-primary);font-weight:500}
 @keyframes sp-ai-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .sp-ai-spinner-icon svg{animation:sp-ai-rotate 1s linear infinite;width:18px;height:18px}
 `;
